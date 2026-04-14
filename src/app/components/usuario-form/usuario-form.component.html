@@ -1,0 +1,95 @@
+<div class="dialog-header">
+  <h2 mat-dialog-title>
+    {{ isEditMode() ? 'Editar usuário' : 'Adicionar novo usuário' }}
+  </h2>
+  <button
+    mat-icon-button
+    class="close-button"
+    type="button"
+    (click)="onCancel()"
+    [disabled]="loading()"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="usuario-form">
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Usuário (e-mail)</mat-label>
+      <input matInput type="email" formControlName="email" placeholder="Digite o e-mail" />
+      @if (form.get('email')?.invalid && form.get('email')?.touched) {
+        <mat-error>{{ getErrorMessage('email') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Nome completo</mat-label>
+      <input matInput formControlName="nome" placeholder="Digite o nome completo" />
+      @if (form.get('nome')?.invalid && form.get('nome')?.touched) {
+        <mat-error>{{ getErrorMessage('nome') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="fill" class="cpf-input">
+        <mat-label>CPF</mat-label>
+        <input matInput formControlName="cpf" placeholder="000.000.000-00" mask="000.000.000-00" />
+        @if (form.get('cpf')?.invalid && form.get('cpf')?.touched) {
+          <mat-error>{{ getErrorMessage('cpf') }}</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="phone-group">
+        <mat-form-field appearance="fill" class="phone-input">
+          <mat-label>Número de telefone</mat-label>
+          <input
+            matInput
+            formControlName="telefone"
+            [placeholder]="telefonePlaceholder()"
+            [mask]="telefoneMask()"
+          />
+          @if (form.get('telefone')?.invalid && form.get('telefone')?.touched) {
+            <mat-error>{{ getErrorMessage('telefone') }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="phone-type">
+          <mat-select formControlName="tipoTelefone">
+            @for (tipo of tiposTelefone; track tipo.value) {
+              <mat-option [value]="tipo.value">{{ tipo.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    @if (!isEditMode()) {
+      <p class="info-message">
+        {{ infoMessage() }}
+      </p>
+    }
+
+    @if (error()) {
+      <div class="error-message">
+        <mat-icon>error</mat-icon>
+        <p>{{ error() }}</p>
+      </div>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="start">
+  <button
+    mat-raised-button
+    color="primary"
+    type="button"
+    (click)="onSubmit()"
+    [disabled]="form.invalid || loading()"
+  >
+    @if (loading()) {
+      <mat-icon class="spinner">sync</mat-icon>
+    }
+    SALVAR
+  </button>
+</mat-dialog-actions>

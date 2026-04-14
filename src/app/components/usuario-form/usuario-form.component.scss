@@ -1,0 +1,250 @@
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  ::ng-deep h2[mat-dialog-title] {
+    color: #000 !important;
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0;
+    flex: 1;
+  }
+
+  .close-button {
+    flex-shrink: 0;
+    margin-left: 16px;
+    color: #666;
+
+    &:hover:not(:disabled) {
+      color: #333;
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+
+    &:disabled {
+      color: #ccc;
+      cursor: not-allowed;
+    }
+  }
+}
+
+mat-dialog-content {
+  padding: 0 24px !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.usuario-form {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+
+  .full-width {
+    width: 100%;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+
+    .cpf-input {
+      flex: 1;
+    }
+
+    .phone-group {
+      flex: 1;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+
+      .phone-input {
+        flex: 1;
+      }
+
+      .phone-type {
+        width: 140px;
+      }
+    }
+  }
+
+  mat-form-field {
+    ::ng-deep {
+      .mat-mdc-text-field-wrapper {
+        background-color: white;
+      }
+
+      .mat-mdc-form-field-focus-overlay {
+        background-color: transparent !important;
+      }
+
+      .mdc-text-field--filled {
+        background-color: transparent !important;
+
+        &:hover,
+        &:focus,
+        &.mdc-text-field--focused {
+          background-color: transparent !important;
+        }
+      }
+
+      .mdc-text-field {
+        padding: 0;
+      }
+
+      .mdc-text-field--outlined {
+        .mdc-notched-outline {
+          .mdc-notched-outline__leading,
+          .mdc-notched-outline__notch,
+          .mdc-notched-outline__trailing {
+            border-color: #dcdcdc;
+          }
+        }
+
+        &:hover .mdc-notched-outline {
+          .mdc-notched-outline__leading,
+          .mdc-notched-outline__notch,
+          .mdc-notched-outline__trailing {
+            border-color: #999;
+          }
+        }
+      }
+
+      .mat-mdc-form-field-error {
+        color: #f44336;
+        font-size: 12px;
+        padding: 0;
+      }
+
+      .mat-mdc-form-field-error-wrapper {
+        padding: 0;
+      }
+
+      mat-error {
+        font-size: 12px;
+      }
+
+      // Label sempre cinza, mesmo quando focado
+      label,
+      .mdc-floating-label,
+      .mdc-floating-label--float-above {
+        color: #dcdcdc !important;
+      }
+
+      // Underline sempre cinza, mesmo quando focado
+      .mdc-line-ripple::before,
+      .mdc-line-ripple::after {
+        border-bottom-color: #dcdcdc !important;
+      }
+
+      // Quando focado, mantém cinza
+      .mdc-text-field--focused {
+        .mdc-floating-label {
+          color: #dcdcdc !important;
+        }
+
+        .mdc-line-ripple::before,
+        .mdc-line-ripple::after {
+          border-bottom-color: #dcdcdc !important;
+        }
+      }
+
+      input {
+        color: #000;
+      }
+    }
+  }
+
+  .info-message {
+    margin-top: 8px;
+    color: #4caaf5;
+    font-style: italic;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .error-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background-color: #ffebee;
+    border-radius: 4px;
+    margin-top: 8px;
+
+    mat-icon {
+      color: #f44336;
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+
+    p {
+      color: #f44336;
+      font-size: 14px;
+      margin: 0;
+    }
+  }
+}
+
+mat-dialog-actions {
+  padding: 0 24px 16px 24px;
+  gap: 8px;
+
+  button {
+    min-width: 100px;
+
+    .spinner {
+      animation: spin 1s linear infinite;
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+    }
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Responsividade
+@media (max-width: 600px) {
+  mat-dialog-content {
+    padding: 0 16px;
+  }
+
+  .usuario-form {
+    .form-row {
+      flex-direction: column;
+      gap: 16px;
+
+      .cpf-input {
+        width: 100%;
+      }
+
+      .phone-group {
+        width: 100%;
+
+        .phone-type {
+          width: 140px;
+        }
+      }
+    }
+  }
+
+  mat-dialog-actions {
+    padding: 16px;
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+}
