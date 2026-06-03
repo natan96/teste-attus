@@ -5,6 +5,7 @@ export interface Usuario {
   cpf: string;
   telefone: string;
   tipoTelefone: 'CELULAR' | 'FIXO';
+  dataNascimento?: string;
 }
 
 export interface CreateUsuarioDto {
@@ -13,6 +14,7 @@ export interface CreateUsuarioDto {
   cpf: string;
   telefone: string;
   tipoTelefone: 'CELULAR' | 'FIXO';
+  dataNascimento?: string;
 }
 
 export interface UpdateUsuarioDto extends Partial<CreateUsuarioDto> {

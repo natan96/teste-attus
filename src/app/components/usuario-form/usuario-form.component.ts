@@ -117,6 +117,7 @@ export class UsuarioFormComponent implements OnInit {
       cpf: ['', [Validators.required, cpfValidator()], [this.cpfDuplicadoValidator()]],
       telefone: ['', [Validators.required, telefoneValidator()]],
       tipoTelefone: ['CELULAR', Validators.required],
+      dataNascimento: [''],
     });
   }
 
